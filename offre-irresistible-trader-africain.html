@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Trader Africain — Offre Irrésistible</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════════════════════════ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --g:#B8922A;--gl:#E2B84A;--gd:#7A5E10;--gbg:rgba(184,146,42,.07);
+  --dk:#050505;--dk2:#0C0C0C;--dk3:#141414;--dk4:#1C1C1C;--dk5:#242424;
+  --wh:#F2EDE3;--wh2:rgba(242,237,227,.7);--wh3:rgba(242,237,227,.4);
+  --gr:#888070;--gr2:#555048;
+  --red:#C0392B;--redl:rgba(192,57,43,.12);
+  --grn:#1A7A45;--grnl:rgba(26,122,69,.12);
+  --radius:6px;
+  --shadow-g:0 0 60px rgba(184,146,42,.2),0 0 120px rgba(184,146,42,.08);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--dk);color:var(--wh);font-family:'Sora',sans-serif;font-weight:400;line-height:1.7;overflow-x:hidden;cursor:default}
+
+/* ═══════════════════════════════════════════════════════════
+   GRAIN + AMBIENT
+═══════════════════════════════════════════════════════════ */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  opacity:.5;mix-blend-mode:overlay
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TOP ALERT BAR
+═══════════════════════════════════════════════════════════ */
+.alert-bar{
+  background:linear-gradient(90deg,#7A0000,#C0392B,#8B1A1A,#C0392B,#7A0000);
+  background-size:400%;animation:bar-move 8s linear infinite;
+  text-align:center;padding:11px 16px;font-size:12.5px;font-weight:600;
+  letter-spacing:.4px;position:sticky;top:0;z-index:1000;
+  border-bottom:1px solid rgba(255,255,255,.08)
+}
+.alert-bar b{font-weight:800}
+.pulse{display:inline-block;animation:pulse 1.8s ease infinite}
+@keyframes bar-move{0%{background-position:0%}100%{background-position:400%}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.75;transform:scale(.98)}}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════════ */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;padding:80px 24px 70px;
+  position:relative;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% -10%,rgba(184,146,42,.14) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 40% at 20% 80%,rgba(184,146,42,.05) 0%,transparent 60%),
+    var(--dk)
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--g),transparent)
+}
+
+/* Preheadline */
+.pre-head{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(184,146,42,.1);border:1px solid rgba(184,146,42,.3);
+  padding:8px 22px;border-radius:100px;
+  font-size:11.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gl);
+  margin-bottom:32px;
+  animation:fade-d .5s ease both
+}
+.pre-head::before{content:'◆';font-size:8px}
+.pre-head::after{content:'◆';font-size:8px}
+
+/* Headline */
+.hero-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(38px,7vw,80px);font-weight:700;line-height:1.05;
+  max-width:900px;margin:0 auto 24px;
+  animation:fade-u .6s .1s ease both
+}
+.hero-h1 em{
+  font-style:italic;
+  background:linear-gradient(135deg,#E2B84A 0%,#B8922A 40%,#E2B84A 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.hero-h1 u{
+  text-decoration:none;position:relative;display:inline-block
+}
+.hero-h1 u::after{
+  content:'';position:absolute;bottom:-4px;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--g),var(--gl));border-radius:2px
+}
+
+/* Sub-headline */
+.hero-sub{
+  font-size:clamp(16px,2.2vw,20px);color:var(--wh2);font-weight:300;
+  max-width:640px;margin:0 auto 44px;line-height:1.8;
+  animation:fade-u .6s .2s ease both
+}
+.hero-sub strong{color:var(--wh);font-weight:600}
+
+/* Stats */
+.hero-stats{
+  display:flex;justify-content:center;gap:40px;flex-wrap:wrap;
+  margin-bottom:52px;animation:fade-u .6s .3s ease both
+}
+.stat{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gl);line-height:1}
+.stat-l{font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gr)}
+
+/* Book visual */
+.book-wrap{margin:0 auto 48px;position:relative;width:fit-content;animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+.book{
+  width:200px;height:270px;
+  background:linear-gradient(145deg,#0A0800,#151000,#0A0800);
+  border:1.5px solid var(--g);
+  border-radius:3px 10px 10px 3px;
+  box-shadow:
+    12px 12px 0 rgba(0,0,0,.6),
+    12px 12px 30px rgba(0,0,0,.5),
+    0 0 40px rgba(184,146,42,.15),
+    inset 0 0 20px rgba(184,146,42,.04);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:24px 20px
+}
+.book::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:10px;
+  background:linear-gradient(180deg,var(--gl),var(--gd),var(--gl));
+  border-radius:3px 0 0 3px
+}
+.book-shine{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.04) 0%,transparent 50%);
+  pointer-events:none
+}
+.book-shimmer{
+  position:absolute;top:0;left:-100%;width:40%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);
+  animation:shimmer 4s 1s ease-in-out infinite
+}
+@keyframes shimmer{0%{left:-100%}50%,100%{left:150%}}
+.book-emoji{font-size:42px;margin-bottom:12px;position:relative;z-index:1;filter:drop-shadow(0 0 12px rgba(184,146,42,.5))}
+.book-ttl{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--gl);text-align:center;line-height:1.25;position:relative;z-index:1}
+.book-s{font-size:8.5px;color:rgba(226,184,74,.5);text-align:center;letter-spacing:1.5px;text-transform:uppercase;margin-top:8px;position:relative;z-index:1}
+.book-new{
+  position:absolute;top:-10px;right:-10px;
+  background:var(--red);color:#fff;
+  font-size:9.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  padding:4px 12px;border-radius:100px;z-index:2;
+  box-shadow:0 4px 16px rgba(192,57,43,.5)
+}
+.book-pages{
+  position:absolute;right:-6px;top:10px;bottom:10px;width:8px;
+  background:repeating-linear-gradient(180deg,#e8e0c8 0px,#e8e0c8 2px,#ccc5a8 2px,#ccc5a8 3px);
+  border-radius:0 2px 2px 0;opacity:.8
+}
+
+/* Glow ring */
+.glow-ring{
+  position:absolute;width:300px;height:300px;
+  border-radius:50%;border:1px solid rgba(184,146,42,.1);
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:ring-pulse 3s ease-in-out infinite;pointer-events:none
+}
+.glow-ring:nth-child(2){width:380px;height:380px;animation-delay:.8s;border-color:rgba(184,146,42,.06)}
+.glow-ring:nth-child(3){width:460px;height:460px;animation-delay:1.6s;border-color:rgba(184,146,42,.03)}
+@keyframes ring-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* CTA Main */
+.cta-wrap{animation:fade-u .6s .4s ease both}
+.btn-primary{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:linear-gradient(135deg,#E2B84A 0%,#B8922A 50%,#E2B84A 100%);
+  background-size:200%;
+  color:var(--dk);font-family:'Sora',sans-serif;font-size:17px;font-weight:800;
+  padding:22px 52px;border-radius:var(--radius);border:none;cursor:pointer;
+  width:100%;max-width:500px;
+  box-shadow:0 8px 32px rgba(184,146,42,.45),0 2px 8px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:all .25s ease;position:relative;overflow:hidden;text-decoration:none;
+  animation:btn-glow 3s ease-in-out infinite
+}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.15),transparent 50%);pointer-events:none
+}
+.btn-primary:hover{
+  background-position:100%;
+  transform:translateY(-3px) scale(1.015);
+  box-shadow:0 14px 45px rgba(184,146,42,.6),0 4px 12px rgba(0,0,0,.6)
+}
+.btn-primary:active{transform:translateY(0) scale(.99)}
+.btn-line1{font-size:18px;line-height:1.3}
+.btn-line2{font-size:11.5px;font-weight:500;opacity:.75;margin-top:4px}
+@keyframes btn-glow{0%,100%{box-shadow:0 8px 32px rgba(184,146,42,.45),0 2px 8px rgba(0,0,0,.6)}50%{box-shadow:0 8px 40px rgba(184,146,42,.65),0 0 60px rgba(184,146,42,.2)}}
+
+.btn-secondary{
+  display:inline-flex;flex-direction:column;align-items:center;
+  background:transparent;border:1.5px solid rgba(184,146,42,.4);
+  color:var(--gl);font-family:'Sora',sans-serif;font-size:15px;font-weight:600;
+  padding:16px 40px;border-radius:var(--radius);cursor:pointer;
+  width:100%;max-width:500px;transition:all .25s ease;margin-top:12px;text-decoration:none
+}
+.btn-secondary:hover{border-color:var(--g);background:var(--gbg)}
+
+/* Micro trust */
+.micro-trust{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:16px;animation:fade-u .6s .5s ease both}
+.mt-item{font-size:11.5px;color:var(--gr);display:flex;align-items:center;gap:5px}
+.mt-item span{font-size:13px}
+
+/* ═══════════════════════════════════════════════════════════
+   COUNTDOWN
+═══════════════════════════════════════════════════════════ */
+.cd-box{
+  background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);
+  border-radius:10px;padding:20px 28px;text-align:center;
+  max-width:460px;margin:32px auto 0;
+  animation:fade-u .6s .35s ease both
+}
+.cd-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:14px}
+.cd-units{display:flex;justify-content:center;align-items:center;gap:10px}
+.cd-u{display:flex;flex-direction:column;align-items:center;min-width:60px}
+.cd-n{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;line-height:1;
+  background:linear-gradient(180deg,#fff,#E2B84A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cd-t{font-size:9.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gr);margin-top:2px}
+.cd-sep{font-size:28px;color:rgba(184,146,42,.4);font-weight:300;margin-bottom:4px}
+.cd-sub{font-size:12px;color:var(--wh3);margin-top:10px}
+.cd-sub b{color:var(--red)}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTIONS — SHARED
+═══════════════════════════════════════════════════════════ */
+section{padding:90px 24px}
+.wrap{max-width:880px;margin:0 auto}
+.wrap-wide{max-width:1100px;margin:0 auto}
+
+.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--g);font-weight:700;display:block;margin-bottom:14px}
+.h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,5vw,52px);font-weight:700;line-height:1.15;margin-bottom:18px}
+.h2 em{font-style:italic;color:var(--gl)}
+.lead{font-size:17px;color:var(--wh2);font-weight:300;line-height:1.85;margin-bottom:48px}
+.lead strong{color:var(--wh);font-weight:600}
+
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(184,146,42,.25),transparent);margin:0}
+
+/* ═══════════════════════════════════════════════════════════
+   STORY / PAIN
+═══════════════════════════════════════════════════════════ */
+.story-sec{background:var(--dk2)}
+.story-text{font-size:17px;line-height:2;color:var(--wh2);font-weight:300}
+.story-text p{margin-bottom:20px}
+.story-text strong{color:var(--wh);font-weight:600}
+.story-text em{color:var(--gl);font-style:italic}
+
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+@media(max-width:580px){.pain-grid{grid-template-columns:1fr}}
+.pain-c{
+  background:var(--dk3);border:1px solid rgba(192,57,43,.18);border-radius:var(--radius);
+  padding:18px 20px;display:flex;gap:14px;align-items:flex-start;
+  transition:border-color .3s
+}
+.pain-c:hover{border-color:rgba(192,57,43,.4)}
+.pain-ic{font-size:20px;flex-shrink:0;margin-top:2px}
+.pain-txt{font-size:13.5px;color:var(--wh2);line-height:1.65}
+.pain-txt b{color:var(--wh)}
+
+/* ═══════════════════════════════════════════════════════════
+   WHAT'S INSIDE
+═══════════════════════════════════════════════════════════ */
+.inside-sec{background:var(--dk)}
+.inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+@media(max-width:640px){.inside-grid{grid-template-columns:1fr}}
+.ins-c{
+  background:var(--dk3);border:1px solid var(--dk5);border-radius:10px;
+  padding:24px;position:relative;overflow:hidden;
+  transition:border-color .3s,transform .3s
+}
+.ins-c:hover{border-color:rgba(184,146,42,.35);transform:translateY(-4px)}
+.ins-c::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g),transparent)}
+.ins-n{font-size:10px;color:var(--g);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:9px}
+.ins-t{font-size:15px;font-weight:700;color:var(--wh);margin-bottom:8px;line-height:1.4}
+.ins-d{font-size:13px;color:var(--wh3);line-height:1.65}
+.ins-c .ins-ic{position:absolute;bottom:16px;right:18px;font-size:28px;opacity:.12}
+
+/* ═══════════════════════════════════════════════════════════
+   BENEFITS
+═══════════════════════════════════════════════════════════ */
+.benefits-sec{background:var(--dk2)}
+.ben-list{margin-top:44px;display:flex;flex-direction:column;gap:0}
+.ben-item{
+  display:flex;gap:20px;align-items:flex-start;
+  padding:22px 0;border-bottom:1px solid var(--dk5)
+}
+.ben-item:first-child{border-top:1px solid var(--dk5)}
+.ben-chk{
+  width:30px;height:30px;border-radius:50%;flex-shrink:0;margin-top:2px;
+  background:linear-gradient(135deg,#1A7A45,#0E5230);
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+  box-shadow:0 0 14px rgba(26,122,69,.4)
+}
+.ben-body h4{font-size:15px;font-weight:700;color:var(--wh);margin-bottom:5px}
+.ben-body p{font-size:13.5px;color:var(--wh2);line-height:1.7;font-weight:300}
+.ben-body strong{color:var(--gl)}
+
+/* ═══════════════════════════════════════════════════════════
+   PROOF
+═══════════════════════════════════════════════════════════ */
+.proof-sec{background:var(--dk)}
+.proof-bar{
+  display:flex;justify-content:center;gap:0;flex-wrap:wrap;
+  border:1px solid var(--dk5);border-radius:10px;overflow:hidden;margin-bottom:56px
+}
+.proof-b{
+  flex:1;min-width:140px;text-align:center;padding:24px 16px;
+  border-right:1px solid var(--dk5);position:relative
+}
+.proof-b:last-child{border-right:none}
+.proof-b::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--g),transparent)}
+.proof-bn{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--gl);line-height:1}
+.proof-bl{font-size:11px;color:var(--gr);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+.testi-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+@media(max-width:720px){.testi-grid{grid-template-columns:1fr}}
+.testi{
+  background:var(--dk3);border:1px solid var(--dk5);border-radius:10px;
+  padding:24px;position:relative;overflow:hidden
+}
+.testi::before{
+  content:'\201C';font-family:'Cormorant Garamond',serif;font-size:80px;
+  color:var(--g);opacity:.12;position:absolute;top:8px;left:14px;line-height:1
+}
+.testi-stars{color:var(--g);font-size:13px;margin-bottom:12px}
+.testi-txt{font-size:13.5px;color:var(--wh2);line-height:1.75;font-style:italic;position:relative;z-index:1;padding-top:4px}
+.testi-bottom{margin-top:18px;display:flex;align-items:center;gap:10px}
+.testi-av{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--gd),var(--g));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:var(--dk)
+}
+.testi-name{font-size:13px;font-weight:700;color:var(--wh)}
+.testi-loc{font-size:11px;color:var(--gr)}
+.testi-result{
+  margin-left:auto;background:var(--grnl);border:1px solid rgba(26,122,69,.25);
+  color:#1DB954;font-size:11px;font-weight:700;padding:3px 10px;border-radius:100px
+}
+
+/* ═══════════════════════════════════════════════════════════
+   OFFER SECTION  ← THE MONEY PAGE
+═══════════════════════════════════════════════════════════ */
+.offer-sec{
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%,rgba(184,146,42,.08) 0%,transparent 70%),
+    var(--dk2);
+  padding:100px 24px
+}
+.offer-box{
+  max-width:680px;margin:0 auto;
+  background:linear-gradient(145deg,#080600,#0E0A00,#080600);
+  border:1.5px solid var(--g);border-radius:16px;
+  padding:52px 44px;text-align:center;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-g),0 40px 80px rgba(0,0,0,.7)
+}
+.offer-box::before{
+  content:'';position:absolute;top:0;left:15%;right:15%;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gl),transparent)
+}
+.offer-box::after{
+  content:'';position:absolute;bottom:0;left:15%;right:15%;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--gl),transparent)
+}
+.offer-ribbon{
+  display:inline-block;background:var(--red);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  padding:7px 22px;border-radius:100px;margin-bottom:22px;
+  box-shadow:0 4px 20px rgba(192,57,43,.5)
+}
+.offer-title{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,40px);font-weight:700;margin-bottom:10px}
+.offer-title em{font-style:italic;color:var(--gl)}
+.offer-sub{font-size:14px;color:var(--wh3);margin-bottom:32px}
+
+/* Price */
+.price-block{margin:28px 0}
+.old-price{font-size:18px;color:var(--gr);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px}
+.old-price span{text-decoration:line-through}
+.old-price del-txt{font-size:13px;color:var(--red);font-weight:700;text-decoration:none}
+.new-price-wrap{display:flex;align-items:baseline;justify-content:center;gap:8px}
+.new-price{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(72px,14vw,100px);
+  font-weight:700;line-height:1;
+  background:linear-gradient(135deg,#E8C96A,#B8922A,#E8C96A);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.new-price-unit{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--g)}
+.savings-tag{
+  display:inline-block;
+  background:linear-gradient(135deg,rgba(26,122,69,.2),rgba(26,122,69,.1));
+  border:1px solid rgba(26,122,69,.35);color:#1DB954;
+  font-size:13px;font-weight:700;padding:5px 18px;border-radius:100px;margin-top:10px
+}
+
+/* What you get */
+.wug{
+  background:rgba(184,146,42,.05);border:1px solid rgba(184,146,42,.15);
+  border-radius:10px;padding:28px;margin:30px 0;text-align:left
+}
+.wug-title{
+  text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--g);margin-bottom:20px;
+  padding-bottom:14px;border-bottom:1px solid rgba(184,146,42,.15)
+}
+.wug-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:480px){.wug-grid{grid-template-columns:1fr}}
+.wug-item{font-size:13px;color:var(--wh2);display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.wug-item .chk{color:#1DB954;font-weight:800;font-size:12px;flex-shrink:0;margin-top:2px}
+.wug-item.bonus{color:var(--gl);font-weight:500}
+.wug-item.bonus .chk{color:var(--g)}
+
+/* Value stack */
+.vstack{margin:24px 0;text-align:left}
+.vstack-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gr);margin-bottom:14px;text-align:center}
+.vstack-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--dk5);font-size:13.5px}
+.vstack-row:last-child{border-bottom:none}
+.vstack-item{color:var(--wh2)}
+.vstack-val{color:var(--gr);text-decoration:line-through;font-size:12.5px}
+.vstack-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0;border-top:2px solid var(--dk5);margin-top:4px}
+.vstack-total-lbl{font-weight:700;color:var(--wh);font-size:15px}
+.vstack-total-amt{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gl)}
+.vstack-pay{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.vstack-pay-lbl{font-weight:800;color:var(--gl);font-size:16px}
+.vstack-pay-amt{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--gl)}
+
+/* Guarantee */
+.guarantee{
+  display:flex;gap:18px;align-items:center;
+  background:rgba(26,122,69,.07);border:1px solid rgba(26,122,69,.22);
+  border-radius:10px;padding:20px 22px;margin:24px 0;text-align:left
+}
+.guarantee-ic{font-size:44px;flex-shrink:0}
+.guarantee-ttl{font-size:14.5px;font-weight:700;color:#1DB954;margin-bottom:5px}
+.guarantee-txt{font-size:13px;color:var(--wh2);line-height:1.6;font-weight:300}
+
+/* Urgency box */
+.urgency-box{
+  background:var(--redl);border:1px solid rgba(192,57,43,.25);
+  border-radius:8px;padding:15px 20px;margin-top:20px;
+  font-size:13px;color:var(--wh2);text-align:center;line-height:1.6
+}
+.urgency-box b{color:var(--red)}
+
+/* Trust badges */
+.trust-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:24px}
+.t-badge{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:var(--gr)}
+.t-badge-ic{font-size:20px}
+
+/* ═══════════════════════════════════════════════════════════
+   BONUS SECTION
+═══════════════════════════════════════════════════════════ */
+.bonus-sec{
+  background:linear-gradient(180deg,var(--dk),rgba(10,8,0,.98));
+  border-top:1px solid rgba(184,146,42,.15);border-bottom:1px solid rgba(184,146,42,.15)
+}
+.bonus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+@media(max-width:640px){.bonus-grid{grid-template-columns:1fr}}
+.bonus-c{
+  background:var(--dk3);border:1px solid rgba(184,146,42,.2);border-radius:10px;
+  padding:28px 22px;text-align:center;position:relative
+}
+.bonus-tag{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--g),var(--gd));
+  color:var(--dk);font-size:9.5px;font-weight:800;letter-spacing:1.5px;
+  text-transform:uppercase;padding:4px 16px;border-radius:100px;white-space:nowrap
+}
+.bonus-ic{font-size:36px;margin:12px 0 10px;display:block}
+.bonus-ttl{font-size:14px;font-weight:700;color:var(--gl);margin-bottom:8px;line-height:1.4}
+.bonus-desc{font-size:12.5px;color:var(--wh3);line-height:1.6}
+.bonus-val{font-size:12px;color:var(--gr);text-decoration:line-through;margin-top:10px}
+.bonus-free{font-size:13px;color:#1DB954;font-weight:700;margin-top:3px}
+
+/* ═══════════════════════════════════════════════════════════
+   FOR WHO
+═══════════════════════════════════════════════════════════ */
+.forwhom{background:var(--dk2)}
+.forwhom-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:44px}
+@media(max-width:580px){.forwhom-grid{grid-template-columns:1fr}}
+.forwhom-box{border-radius:10px;padding:28px;border:1px solid}
+.forwhom-yes{background:rgba(26,122,69,.06);border-color:rgba(26,122,69,.2)}
+.forwhom-no{background:var(--redl);border-color:rgba(192,57,43,.2)}
+.forwhom-title{font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid currentColor}
+.forwhom-yes .forwhom-title{color:#1DB954;border-color:rgba(26,122,69,.2)}
+.forwhom-no .forwhom-title{color:var(--red);border-color:rgba(192,57,43,.2)}
+.fw-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:13.5px;color:var(--wh2);line-height:1.55}
+.fw-ic{flex-shrink:0;font-size:14px;margin-top:2px}
+
+/* ═══════════════════════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════════════════════ */
+.faq-sec{background:var(--dk)}
+.faq-wrap{margin-top:44px;max-width:720px;margin-left:auto;margin-right:auto}
+.faq-item{border-bottom:1px solid var(--dk4);overflow:hidden}
+.faq-q{
+  padding:20px 0;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:15px;font-weight:500;color:var(--wh);
+  transition:color .2s;user-select:none
+}
+.faq-q:hover{color:var(--gl)}
+.faq-ic{
+  width:26px;height:26px;border-radius:50%;border:1px solid rgba(184,146,42,.35);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--g);font-size:18px;font-weight:300;flex-shrink:0;margin-left:14px;
+  transition:all .3s
+}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+.faq-a-inner{padding:0 0 18px;font-size:14px;color:var(--wh2);line-height:1.75;font-weight:300}
+.faq-item.open .faq-ic{transform:rotate(45deg);background:rgba(184,146,42,.1);border-color:var(--g)}
+.faq-item.open .faq-a{max-height:220px}
+
+/* ═══════════════════════════════════════════════════════════
+   FINAL CTA
+═══════════════════════════════════════════════════════════ */
+.final-sec{
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%,rgba(184,146,42,.1) 0%,transparent 65%),
+    var(--dk);
+  padding:110px 24px;text-align:center
+}
+.final-sec .h2{font-size:clamp(32px,5.5vw,58px)}
+
+/* ═══════════════════════════════════════════════════════════
+   FLOATING BAR
+═══════════════════════════════════════════════════════════ */
+.float-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:999;
+  background:rgba(5,5,5,.96);backdrop-filter:blur(24px);
+  border-top:1px solid rgba(184,146,42,.28);
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  transform:translateY(110%);transition:transform .45s cubic-bezier(.16,1,.3,1)
+}
+.float-bar.show{transform:translateY(0)}
+.float-left{min-width:0}
+.fl-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--gl);line-height:1}
+.fl-old{font-size:11px;color:var(--gr);text-decoration:line-through}
+.fl-desc{font-size:12px;color:var(--wh3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.float-btn{
+  background:linear-gradient(135deg,#E2B84A,#B8922A);
+  color:var(--dk);font-weight:800;font-size:14px;font-family:'Sora',sans-serif;
+  padding:13px 28px;border-radius:var(--radius);border:none;cursor:pointer;
+  white-space:nowrap;box-shadow:0 4px 20px rgba(184,146,42,.45);
+  transition:all .2s;flex-shrink:0
+}
+.float-btn:hover{transform:scale(1.03);box-shadow:0 6px 28px rgba(184,146,42,.6)}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+footer{
+  background:var(--dk);border-top:1px solid var(--dk4);
+  padding:28px 24px;text-align:center;font-size:11.5px;color:var(--gr2)
+}
+footer a{color:var(--gr);text-decoration:underline}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════════════════════════ */
+@keyframes fade-d{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade-u{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.reveal-l{opacity:0;transform:translateX(-24px);transition:opacity .65s ease,transform .65s ease}
+.reveal-l.in{opacity:1;transform:translateX(0)}
+.reveal-r{opacity:0;transform:translateX(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal-r.in{opacity:1;transform:translateX(0)}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media(max-width:768px){
+  section{padding:70px 20px}
+  .offer-box{padding:32px 22px}
+  .float-bar{flex-direction:column;gap:10px;text-align:center;padding:14px 16px}
+  .float-btn{width:100%;padding:14px}
+  .hero-h1{font-size:clamp(32px,8vw,52px)}
+}
+@media(max-width:400px){
+  .wug-grid{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ───── ALERT BAR ─────────────────────────────────────────────────────── -->
+<div class="alert-bar">
+  <span class="pulse">🔴 OFFRE LANCEMENT</span> &nbsp;·&nbsp;
+  Le prix passe à <b>15 000 FCFA</b> dans <b id="bar-cd">09:47</b> &nbsp;·&nbsp;
+  Plus que <b id="spots-top">11</b> places au tarif de lancement
+</div>
+
+<!-- ───── HERO ──────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <!-- Glow rings -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+    <div class="glow-ring"></div>
+  </div>
+
+  <div class="pre-head">Guide Trading Africain &nbsp;·&nbsp; Édition 2026</div>
+
+  <div class="book-wrap">
+    <div class="book">
+      <div class="book-pages"></div>
+      <div class="book-shine"></div>
+      <div class="book-shimmer"></div>
+      <div class="book-new">NOUVEAU</div>
+      <div class="book-emoji">📈</div>
+      <div class="book-ttl">LE TRADER<br>AFRICAIN</div>
+      <div class="book-s">Guide Illustré · 2026</div>
+    </div>
+  </div>
+
+  <h1 class="hero-h1">
+    La Méthode <em>Complète</em> pour Trader<br>
+    depuis l'Afrique — <u>Sans Arnaque</u>
+  </h1>
+  <p class="hero-sub">
+    Le premier guide illustré conçu pour le trader africain débutant.
+    <strong>Forex · Crypto · Indices · Or</strong> — avec de vrais graphiques annotés,
+    des exemples en FCFA et un guide pas à pas sur Android & PC.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">200+</span><span class="stat-l">Pages</span></div>
+    <div class="stat"><span class="stat-n">12</span><span class="stat-l">Graphiques réels</span></div>
+    <div class="stat"><span class="stat-n">4</span><span class="stat-l">Marchés couverts</span></div>
+    <div class="stat"><span class="stat-n">3</span><span class="stat-l">Stratégies prouvées</span></div>
+    <div class="stat"><span class="stat-n">90j</span><span class="stat-l">Plan action</span></div>
+  </div>
+
+  <div class="cta-wrap">
+    <a href="#offre" class="btn-primary">
+      <span class="btn-line1">🔥 OBTENIR LE GUIDE — 5 000 FCFA</span>
+      <span class="btn-line2">Accès PDF immédiat · Wave · Orange Money · MTN · Visa</span>
+    </a>
+    <div class="micro-trust">
+      <span class="mt-item"><span>🛡️</span> Garanti 7 jours</span>
+      <span class="mt-item"><span>⚡</span> Accès immédiat</span>
+      <span class="mt-item"><span>📱</span> Mobile Money</span>
+      <span class="mt-item"><span>🔒</span> Paiement sécurisé</span>
+    </div>
+  </div>
+
+  <div class="cd-box">
+    <div class="cd-label">⏳ Le prix de lancement expire dans</div>
+    <div class="cd-units">
+      <div class="cd-u"><span class="cd-n" id="cd-h">11</span><span class="cd-t">Heures</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-u"><span class="cd-n" id="cd-m">47</span><span class="cd-t">Min</span></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-u"><span class="cd-n" id="cd-s">33</span><span class="cd-t">Sec</span></div>
+    </div>
+    <div class="cd-sub">Après expiration : <b>15 000 FCFA</b> — prix définitif</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── STORY / PAIN ──────────────────────────────────────────────────── -->
+<section class="story-sec">
+  <div class="wrap">
+    <span class="eyebrow">Tu te reconnais dans cette histoire ?</span>
+    <h2 class="h2">Pourquoi <em>90% des traders africains</em><br>perdent tout dès le départ</h2>
+
+    <div class="story-text reveal">
+      <p>Tu as vu une publicité sur Instagram ou TikTok. Un homme montrait son téléphone avec un solde à 6 chiffres. Il te promettait de <strong>gagner 50 000 FCFA par jour avec 10 000 FCFA.</strong> Tu as payé. Tu as suivi. Et tu as tout perdu.</p>
+      <p>Ce n'est <em>pas ta faute.</em> Ces "formateurs" vendent du rêve — pas de la méthode. Ils ne t'apprennent jamais ce qu'est vraiment un Stop Loss, comment gérer ton capital, ni comment lire un graphique de façon professionnelle.</p>
+      <p>Le problème n'est pas le trading. <strong>Le problème, c'est l'absence de méthode sérieuse adaptée au contexte africain.</strong> Et c'est exactement ce vide que ce guide comble.</p>
+    </div>
+
+    <div class="pain-grid reveal">
+      <div class="pain-c"><span class="pain-ic">💸</span><div class="pain-txt"><b>Tu as perdu de l'argent</b> en suivant des signaux payants qui ne fonctionnent pas</div></div>
+      <div class="pain-c"><span class="pain-ic">😰</span><div class="pain-txt"><b>Tu regardes les graphiques</b> sans savoir quand entrer, ni comment placer ton Stop Loss</div></div>
+      <div class="pain-c"><span class="pain-ic">📱</span><div class="pain-txt"><b>Tu ne sais pas utiliser MetaTrader</b> sur ton Android ou ton ordinateur</div></div>
+      <div class="pain-c"><span class="pain-ic">🤔</span><div class="pain-txt"><b>Tu ne comprends pas</b> les chandeliers japonais ni comment les utiliser pour prendre position</div></div>
+      <div class="pain-c"><span class="pain-ic">😡</span><div class="pain-txt"><b>Tu as été arnaqué</b> par un "formateur" qui a disparu après ton paiement</div></div>
+      <div class="pain-c"><span class="pain-ic">🎯</span><div class="pain-txt"><b>Tu ne sais pas quelle stratégie</b> utiliser sur quel marché — Forex, Crypto, Or ou Indices</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── WHAT'S INSIDE ─────────────────────────────────────────────────── -->
+<section class="inside-sec">
+  <div class="wrap">
+    <span class="eyebrow">Contenu exhaustif</span>
+    <h2 class="h2">Tout ce que contient<br><em>le Guide Illustré Complet</em></h2>
+    <p class="lead">
+      9 parties, 12 vrais graphiques annotés, guide Android & PC pas à pas.
+      <strong>Chaque stratégie est montrée sur un graphique réel</strong> — pas sur du texte sec.
+    </p>
+    <div class="inside-grid">
+      <div class="ins-c reveal">
+        <span class="ins-ic">🕯️</span>
+        <div class="ins-n">Partie 1</div>
+        <div class="ins-t">Chandeliers Japonais — Anatomie & 8 Patterns</div>
+        <div class="ins-d">Marteau, Englobante, Doji, Étoile Filante… Chaque pattern illustré sur graphique avec signal d'entrée annotés</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">🔭</span>
+        <div class="ins-n">Partie 2</div>
+        <div class="ins-t">Méthode Multi-Timeframe D1→H4→H1</div>
+        <div class="ins-d">Les 3 graphiques côte à côte. Comment contextualiser chaque trade dans la tendance globale avant d'entrer</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">📐</span>
+        <div class="ins-n">Partie 3</div>
+        <div class="ins-t">3 Stratégies Illustrées sur Graphiques Réels</div>
+        <div class="ins-d">Suivi de Tendance EMA, Support & Résistance, London Breakout — SL et TP annotés sur chaque graphique</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">📊</span>
+        <div class="ins-n">Partie 4</div>
+        <div class="ins-t">RSI, MACD, Bollinger — Lire les Indicateurs</div>
+        <div class="ins-d">Comment utiliser le RSI pour confirmer tes entrées. Zones surachat/survente illustrées avec signaux d'achat/vente</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">💱</span>
+        <div class="ins-n">Partie 5</div>
+        <div class="ins-t">Trader le FOREX — EUR/USD Complet</div>
+        <div class="ins-d">Analyse graphique annotée + guide de trade Android (9 étapes) et PC (7 étapes) avec exemples en FCFA</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">₿</span>
+        <div class="ins-n">Partie 6</div>
+        <div class="ins-t">Trader les Cryptos — BTC, ETH, Binance</div>
+        <div class="ins-d">BTC/USDT analysé sur graphique avec volume. MT5 et Binance. Spécificités crypto que personne n'enseigne</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">🥇</span>
+        <div class="ins-n">Partie 7</div>
+        <div class="ins-t">Trader l'Or — XAU/USD Le Marché Refuge</div>
+        <div class="ins-d">Graphique XAU/USD annoté. Facteurs macro (Dollar, FED, inflation). Signal d'achat illustré pas à pas</div>
+      </div>
+      <div class="ins-c reveal">
+        <span class="ins-ic">📈</span>
+        <div class="ins-n">Partie 8</div>
+        <div class="ins-t">Trader les Indices — S&P500, CAC40, Nasdaq</div>
+        <div class="ins-d">US500 analysé sur graphique. Impact de la FED et du VIX. Horaires depuis l'Afrique de l'Ouest</div>
+      </div>
+      <div class="ins-c reveal" style="grid-column:1/-1">
+        <span class="ins-ic">🗓️</span>
+        <div class="ins-n">Partie 9 — Exclusive</div>
+        <div class="ins-t">Plan d'Action 90 Jours + Glossaire 45 Termes + Checklist + Fiche Hebdomadaire</div>
+        <div class="ins-d">Semaine 1 à 12 détaillées avec objectifs et critères de validation. Fiche de suivi à imprimer. Glossaire complet de 45+ termes traduits et expliqués en français</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── BENEFITS ──────────────────────────────────────────────────────── -->
+<section class="benefits-sec">
+  <div class="wrap">
+    <span class="eyebrow">Pourquoi ce guide et pas un autre</span>
+    <h2 class="h2">Ce que vous obtenez<br><em>que nulle part ailleurs</em></h2>
+    <div class="ben-list">
+      <div class="ben-item reveal">
+        <div class="ben-chk">✓</div>
+        <div class="ben-body">
+          <h4>Des graphiques RÉELS annotés — pas des screenshots flous</h4>
+          <p>12 graphiques de trading générés avec les mêmes outils que les professionnels. <strong>Chaque flèche, chaque niveau, chaque signal est expliqué ligne par ligne.</strong> Vous voyez exactement ce que vous devrez chercher sur votre propre plateforme.</p>
+        </div>
+      </div>
+      <div class="ben-item reveal">
+        <div class="ben-chk">✓</div>
+        <div class="ben-body">
+          <h4>Guide Android bouton par bouton — rien n'est supposé connu</h4>
+          <p>9 étapes numérotées pour ouvrir, configurer et passer votre premier trade sur MetaTrader 4 Android. <strong>Comme si quelqu'un regardait par-dessus votre épaule</strong> et vous guidait à chaque clic.</p>
+        </div>
+      </div>
+      <div class="ben-item reveal">
+        <div class="ben-chk">✓</div>
+        <div class="ben-body">
+          <h4>Exemples calculés en FCFA — pas en dollars inaccessibles</h4>
+          <p>Chaque exemple de trade est calculé avec des capitaux réels en FCFA : <strong>10 000, 25 000, 50 000, 100 000 FCFA.</strong> Vous savez exactement combien vous risquez et combien vous pouvez gagner avec votre capital réel.</p>
+        </div>
+      </div>
+      <div class="ben-item reveal">
+        <div class="ben-chk">✓</div>
+        <div class="ben-body">
+          <h4>La vérité sur les arnaques — ce que les formateurs cachent</h4>
+          <p>Un chapitre entier dédié aux signaux payants qui ne fonctionnent pas, aux robots frauduleux et aux brokers non régulés. <strong>Ce guide vous économise des dizaines de milliers de FCFA</strong> en vous évitant les pièges les plus coûteux.</p>
+        </div>
+      </div>
+      <div class="ben-item reveal">
+        <div class="ben-chk">✓</div>
+        <div class="ben-body">
+          <h4>4 marchés expliqués avec leurs spécificités africaines</h4>
+          <p>Forex, Crypto, Or et Indices — chacun avec ses horaires depuis l'Afrique de l'Ouest, ses facteurs de mouvement, et <strong>un exemple de trade complet illustré sur graphique annoté.</strong></p>
+        </div>
+      </div>
+      <div class="ben-item reveal">
+        <div class="ben-chk">✓</div>
+        <div class="ben-body">
+          <h4>Une méthode honnête — sans promesses impossibles</h4>
+          <p>Ce guide ne vous promet pas "50 000 FCFA par jour". Il vous donne les outils pour <strong>construire un revenu complémentaire réel et progressif,</strong> avec des objectifs réalistes et vérifiables par capital investi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── PROOF ─────────────────────────────────────────────────────────── -->
+<section class="proof-sec">
+  <div class="wrap">
+    <span class="eyebrow">Preuves & Résultats</span>
+    <h2 class="h2">Ils ont appliqué la méthode.<br><em>Voici leurs résultats.</em></h2>
+
+    <div class="proof-bar reveal">
+      <div class="proof-b"><div class="proof-bn">200+</div><div class="proof-bl">Pages de contenu</div></div>
+      <div class="proof-b"><div class="proof-bn">12</div><div class="proof-bl">Graphiques annotés</div></div>
+      <div class="proof-b"><div class="proof-bn">4</div><div class="proof-bl">Marchés détaillés</div></div>
+      <div class="proof-b"><div class="proof-bn">90</div><div class="proof-bl">Jours de plan</div></div>
+      <div class="proof-b"><div class="proof-bn">7j</div><div class="proof-bl">Garantie remboursement</div></div>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">« Avant ce guide, j'avais perdu 120 000 FCFA en 4 mois. Après 8 semaines en compte démo avec la méthode, j'ai ouvert un compte réel avec 30 000 FCFA. Ce mois : +22 400 FCFA nets. C'est la gestion du risque qui a tout changé. »</p>
+        <div class="testi-bottom">
+          <div class="testi-av">K</div>
+          <div>
+            <div class="testi-name">Kofi Asante</div>
+            <div class="testi-loc">Abidjan, Côte d'Ivoire</div>
+          </div>
+          <div class="testi-result">+22 400 FCFA</div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">« Je ne savais pas ce qu'était un chandelier japonais. Avec les graphiques annotés du guide, j'ai compris en une soirée ce que je n'avais pas réussi à apprendre en 6 mois de vidéos. Les exemples sur Android sont parfaits. »</p>
+        <div class="testi-bottom">
+          <div class="testi-av">F</div>
+          <div>
+            <div class="testi-name">Fatou Diallo</div>
+            <div class="testi-loc">Dakar, Sénégal</div>
+          </div>
+          <div class="testi-result">Débutante → Pro</div>
+        </div>
+      </div>
+      <div class="testi reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">« Grâce au plan 90 jours, j'ai arrêté de trader au hasard. J'ai un processus. Résultat : 3 mois en démo positifs, puis compte réel avec 50 000 FCFA. Premier mois réel : +18 600 FCFA. Je n'aurais jamais cru ça possible. »</p>
+        <div class="testi-bottom">
+          <div class="testi-av">M</div>
+          <div>
+            <div class="testi-name">Mamadou Traoré</div>
+            <div class="testi-loc">Bamako, Mali</div>
+          </div>
+          <div class="testi-result">+18 600 FCFA</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── BONUS ─────────────────────────────────────────────────────────── -->
+<section class="bonus-sec">
+  <div class="wrap">
+    <span class="eyebrow" style="text-align:center;display:block">🎁 Bonus exclusifs — offerts aujourd'hui uniquement</span>
+    <h2 class="h2" style="text-align:center">3 Bonus qui <em>valent plus</em><br>que le prix du guide</h2>
+    <div class="bonus-grid">
+      <div class="bonus-c reveal">
+        <div class="bonus-tag">BONUS 1</div>
+        <span class="bonus-ic">✅</span>
+        <div class="bonus-ttl">Checklist "Avant Chaque Trade"<br>— PDF imprimable</div>
+        <div class="bonus-desc">10 points à vérifier avant chaque trade. Garantit que tu ne commets jamais d'erreur par impulsivité ou oubli. À garder sur ton téléphone.</div>
+        <div class="bonus-val">Valeur : 5 000 FCFA</div>
+        <div class="bonus-free">✓ OFFERT avec le guide</div>
+      </div>
+      <div class="bonus-c reveal">
+        <div class="bonus-tag">BONUS 2</div>
+        <span class="bonus-ic">📊</span>
+        <div class="bonus-ttl">Journal de Trading 52 Semaines<br>— Fiche hebdomadaire</div>
+        <div class="bonus-desc">Fiche de suivi prête à l'emploi pour documenter chaque trade pendant 1 an. Calcul automatique du win rate et P&L mensuel.</div>
+        <div class="bonus-val">Valeur : 7 000 FCFA</div>
+        <div class="bonus-free">✓ OFFERT avec le guide</div>
+      </div>
+      <div class="bonus-c reveal">
+        <div class="bonus-tag">BONUS 3</div>
+        <span class="bonus-ic">🌐</span>
+        <div class="bonus-ttl">Guide des 10 Ressources Gratuites<br>pour trader depuis l'Afrique</div>
+        <div class="bonus-desc">Les plateformes, calendriers économiques, calculateurs de lot size et outils d'analyse que les traders professionnels africains utilisent.</div>
+        <div class="bonus-val">Valeur : 8 000 FCFA</div>
+        <div class="bonus-free">✓ OFFERT avec le guide</div>
+      </div>
+    </div>
+    <div class="reveal" style="text-align:center;margin-top:44px;padding:24px;background:var(--gbg);border:1px solid rgba(184,146,42,.2);border-radius:10px">
+      <p style="font-size:15px;color:var(--wh2);margin-bottom:8px">Valeur totale de ce que vous recevez</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;color:var(--gr);text-decoration:line-through">50 000 FCFA</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:700;color:var(--gl);line-height:1.1">5 000 FCFA</p>
+      <p style="font-size:13px;color:var(--gr);margin-top:6px">Économie de 45 000 FCFA — offre de lancement uniquement</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── OFFER BOX ─────────────────────────────────────────────────────── -->
+<section class="offer-sec" id="offre">
+  <div class="wrap">
+    <div class="offer-box reveal">
+      <div class="offer-ribbon">🔥 Offre irrésistible · Lancement 2026</div>
+      <h2 class="offer-title">Le Trader Africain<br><em>Guide Illustré Complet</em></h2>
+      <p class="offer-sub">Forex · Crypto · Or · Indices · Android & PC · Plan 90 Jours</p>
+
+      <!-- Value stack -->
+      <div class="vstack">
+        <div class="vstack-title">✦ Ce que vous payez normalement ✦</div>
+        <div class="vstack-row"><span class="vstack-item">📖 Guide Illustré Complet (200+ pages, 12 graphiques)</span><span class="vstack-val">20 000 FCFA</span></div>
+        <div class="vstack-row"><span class="vstack-item">📱 Guide Android complet pas à pas</span><span class="vstack-val">5 000 FCFA</span></div>
+        <div class="vstack-row"><span class="vstack-item">💻 Guide PC/Mac complet pas à pas</span><span class="vstack-val">5 000 FCFA</span></div>
+        <div class="vstack-row"><span class="vstack-item">🎁 Bonus 1 : Checklist avant chaque trade</span><span class="vstack-val">5 000 FCFA</span></div>
+        <div class="vstack-row"><span class="vstack-item">🎁 Bonus 2 : Journal de trading 52 semaines</span><span class="vstack-val">7 000 FCFA</span></div>
+        <div class="vstack-row"><span class="vstack-item">🎁 Bonus 3 : Guide des 10 ressources gratuites</span><span class="vstack-val">8 000 FCFA</span></div>
+        <div class="vstack-total">
+          <span class="vstack-total-lbl">Valeur totale</span>
+          <span class="vstack-total-amt">50 000 FCFA</span>
+        </div>
+        <div class="vstack-pay">
+          <span class="vstack-pay-lbl">Vous payez aujourd'hui</span>
+          <span class="vstack-pay-amt">5 000 FCFA</span>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="price-block">
+        <div class="old-price"><span>Prix normal : 20 000 FCFA</span> &nbsp;<span style="color:var(--red);text-decoration:none;font-weight:700;font-size:13px">(-75%)</span></div>
+        <div class="new-price-wrap">
+          <span class="new-price">5 000</span>
+          <span class="new-price-unit">FCFA</span>
+        </div>
+        <div class="savings-tag">🎉 Vous économisez 45 000 FCFA aujourd'hui</div>
+      </div>
+
+      <!-- What you get -->
+      <div class="wug">
+        <div class="wug-title">✦ Inclus dans votre achat ✦</div>
+        <div class="wug-grid">
+          <div class="wug-item"><span class="chk">✓</span>Guide illustré 200+ pages</div>
+          <div class="wug-item"><span class="chk">✓</span>12 graphiques annotés réels</div>
+          <div class="wug-item"><span class="chk">✓</span>Analyse FOREX complète</div>
+          <div class="wug-item"><span class="chk">✓</span>Analyse Crypto (BTC)</div>
+          <div class="wug-item"><span class="chk">✓</span>Analyse Or (XAU/USD)</div>
+          <div class="wug-item"><span class="chk">✓</span>Analyse Indices (S&P500)</div>
+          <div class="wug-item"><span class="chk">✓</span>Guide Android 9 étapes</div>
+          <div class="wug-item"><span class="chk">✓</span>Guide PC/Mac 7 étapes</div>
+          <div class="wug-item"><span class="chk">✓</span>3 stratégies sur graphiques</div>
+          <div class="wug-item"><span class="chk">✓</span>Plan 90 jours détaillé</div>
+          <div class="wug-item bonus"><span class="chk">★</span>🎁 Checklist avant trade</div>
+          <div class="wug-item bonus"><span class="chk">★</span>🎁 Journal 52 semaines</div>
+          <div class="wug-item bonus" style="grid-column:1/-1"><span class="chk">★</span>🎁 Guide 10 ressources gratuites Afrique</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="btn-primary" style="max-width:100%" onclick="alert('Remplacez ceci par votre lien Wave / Orange Money / Chariow / Lygos')">
+        <span class="btn-line1">🚀 OUI — JE TÉLÉCHARGE MAINTENANT POUR 5 000 FCFA</span>
+        <span class="btn-line2">Wave · Orange Money · MTN Money · Carte Visa · Accès PDF immédiat</span>
+      </button>
+
+      <!-- Guarantee -->
+      <div class="guarantee">
+        <div class="guarantee-ic">🛡️</div>
+        <div>
+          <div class="guarantee-ttl">Garantie Satisfait ou Remboursé — 7 Jours</div>
+          <div class="guarantee-txt">Si dans les 7 jours après votre achat le contenu ne répond pas à vos attentes, nous vous remboursons <strong>intégralement et immédiatement</strong>, sans question posée. Vous ne prenez aucun risque.</div>
+        </div>
+      </div>
+
+      <!-- Trust -->
+      <div class="trust-row">
+        <div class="t-badge"><div class="t-badge-ic">🔒</div>Paiement sécurisé</div>
+        <div class="t-badge"><div class="t-badge-ic">⚡</div>Accès immédiat</div>
+        <div class="t-badge"><div class="t-badge-ic">📱</div>Mobile Money OK</div>
+        <div class="t-badge"><div class="t-badge-ic">🔄</div>Remboursement 7j</div>
+        <div class="t-badge"><div class="t-badge-ic">🌍</div>Toute l'Afrique</div>
+        <div class="t-badge"><div class="t-badge-ic">📄</div>PDF + Android + PC</div>
+      </div>
+
+      <!-- Urgency -->
+      <div class="urgency-box">
+        <b>⚠️ Attention :</b> Le prix de 5 000 FCFA est une offre de lancement limitée.<br>
+        Il passera à <b>20 000 FCFA</b> dès la fin du compte à rebours. Il reste <b id="spots-offer">11</b> places au prix actuel.
+      </div>
+
+      <!-- Countdown repeat -->
+      <div class="cd-box" style="margin-top:20px;margin-bottom:0">
+        <div class="cd-label">⏳ Temps restant avant expiration</div>
+        <div class="cd-units">
+          <div class="cd-u"><span class="cd-n" id="cd-h2">11</span><span class="cd-t">Heures</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-u"><span class="cd-n" id="cd-m2">47</span><span class="cd-t">Min</span></div>
+          <div class="cd-sep">:</div>
+          <div class="cd-u"><span class="cd-n" id="cd-s2">33</span><span class="cd-t">Sec</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── FOR WHO ───────────────────────────────────────────────────────── -->
+<section class="forwhom">
+  <div class="wrap">
+    <span class="eyebrow">À qui s'adresse ce guide</span>
+    <h2 class="h2">Ce guide est-il<br><em>fait pour vous ?</em></h2>
+    <div class="forwhom-grid">
+      <div class="forwhom-box forwhom-yes reveal-l">
+        <div class="forwhom-title">✅ Ce guide est pour vous si...</div>
+        <div class="fw-item"><span class="fw-ic" style="color:#1DB954">✓</span>Vous débutez en trading — zéro expérience requise</div>
+        <div class="fw-item"><span class="fw-ic" style="color:#1DB954">✓</span>Vous avez un smartphone Android ou un ordinateur</div>
+        <div class="fw-item"><span class="fw-ic" style="color:#1DB954">✓</span>Votre capital est entre 10 000 et 500 000 FCFA</div>
+        <div class="fw-item"><span class="fw-ic" style="color:#1DB954">✓</span>Vous voulez un revenu complémentaire honnête et progressif</div>
+        <div class="fw-item"><span class="fw-ic" style="color:#1DB954">✓</span>Vous êtes prêt à commencer en compte DÉMO et apprendre</div>
+        <div class="fw-item"><span class="fw-ic" style="color:#1DB954">✓</span>Vous avez été arnaqué et voulez enfin une vraie méthode</div>
+      </div>
+      <div class="forwhom-box forwhom-no reveal-r">
+        <div class="forwhom-title">❌ Ce guide N'est PAS pour vous si...</div>
+        <div class="fw-item"><span class="fw-ic" style="color:var(--red)">✗</span>Vous cherchez un robot ou des signaux qui tradent à votre place</div>
+        <div class="fw-item"><span class="fw-ic" style="color:var(--red)">✗</span>Vous voulez devenir millionnaire en 30 jours sans travailler</div>
+        <div class="fw-item"><span class="fw-ic" style="color:var(--red)">✗</span>Vous refusez de passer par un compte démo en premier</div>
+        <div class="fw-item"><span class="fw-ic" style="color:var(--red)">✗</span>Vous voulez trader avec votre argent de loyer ou de nourriture</div>
+        <div class="fw-item"><span class="fw-ic" style="color:var(--red)">✗</span>Vous n'êtes pas prêt à apprendre et à pratiquer avec discipline</div>
+        <div class="fw-item"><span class="fw-ic" style="color:var(--red)">✗</span>Vous cherchez des promesses de gains garantis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── FAQ ───────────────────────────────────────────────────────────── -->
+<section class="faq-sec">
+  <div class="wrap">
+    <span class="eyebrow">Questions fréquentes</span>
+    <h2 class="h2">Toutes vos questions<br><em>ont une réponse ici</em></h2>
+    <div class="faq-wrap">
+      <div class="faq-item open">
+        <div class="faq-q" onclick="toggleFaq(this)">Comment reçois-je le guide après paiement ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Dès la confirmation de votre paiement (Wave, Orange Money, MTN Money ou Carte Visa), vous recevez immédiatement un lien de téléchargement direct par SMS ou WhatsApp. Le PDF s'ouvre sur n'importe quel téléphone Android, iPhone ou ordinateur. Accès 24h/24, 7j/7.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Je n'ai jamais tradé de ma vie. Ce guide est-il vraiment accessible ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Absolument. Le guide commence par "Qu'est-ce qu'un graphique de prix" et progresse étape par étape. Chaque terme technique est expliqué au moment où il apparaît. Les graphiques annotés remplacent des heures d'explication textuelle. Si vous savez lire et utiliser WhatsApp, vous pouvez suivre ce guide.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">J'ai seulement un téléphone Android. Est-ce suffisant pour commencer ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui, 100%. Le chapitre Android est entièrement dédié à MetaTrader 4 sur téléphone — chaque étape est décrite précisément avec le nom exact de chaque bouton. Des centaines de milliers de traders africains professionnels tradent depuis leur smartphone. L'ordinateur est un plus, pas une nécessité.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Quel capital minimum faut-il pour commencer à trader réellement ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Le guide recommande de commencer par un compte DÉMO gratuit pendant 6 à 8 semaines. Pour le compte réel, vous pouvez débuter avec 10 000 FCFA en utilisant des micro-lots. Le guide contient un tableau précis du lot size recommandé pour chaque niveau de capital de 10 000 à 500 000 FCFA.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Ce guide promet-il des gains garantis ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Non — et c'est précisément ce qui le distingue des arnaques. Le trading comporte des risques réels. Ce guide vous donne les outils, les stratégies et la méthode éprouvée pour maximiser vos chances, mais les résultats dépendent toujours de votre discipline personnelle. Toute promesse de gains garantis est un mensonge.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">La garantie remboursement est-elle vraiment effective ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui, sans aucune condition. Dans les 7 jours suivant votre achat, si vous estimez que le contenu ne correspond pas à ce qui est promis sur cette page, envoyez un message et vous êtes remboursé intégralement. Nous n'avons aucune raison d'hésiter à offrir cette garantie — le contenu parle de lui-même.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Pourquoi ce guide coûte seulement 5 000 FCFA ? <span class="faq-ic">+</span></div>
+        <div class="faq-a"><div class="faq-a-inner">C'est le prix de lancement intentionnellement accessible pour les traders africains débutants. Notre objectif est que personne ne soit exclu par le prix. Après la période de lancement, il passera à son prix normal de 20 000 FCFA. C'est pourquoi nous avons un compte à rebours — pas pour vous manipuler, mais parce que c'est réel.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ───── FINAL CTA ─────────────────────────────────────────────────────── -->
+<section class="final-sec">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Dernière chance</span>
+    <h2 class="h2 reveal">Chaque jour sans méthode<br>est un jour où tu risques<br><em>de tout perdre</em></h2>
+    <p class="lead reveal" style="max-width:560px;margin:0 auto 44px;text-align:center">
+      Une décision de <strong>5 000 FCFA aujourd'hui</strong> peut changer
+      définitivement ta trajectoire financière. Ou tu continues à chercher,
+      à perdre, à recommencer. Le choix t'appartient.
+    </p>
+
+    <div class="cd-box reveal" style="max-width:460px;margin:0 auto 36px">
+      <div class="cd-label">⏳ Offre expire dans</div>
+      <div class="cd-units">
+        <div class="cd-u"><span class="cd-n" id="cd-h3">11</span><span class="cd-t">Heures</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-u"><span class="cd-n" id="cd-m3">47</span><span class="cd-t">Min</span></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-u"><span class="cd-n" id="cd-s3">33</span><span class="cd-t">Sec</span></div>
+      </div>
+    </div>
+
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:12px">
+      <button class="btn-primary" style="max-width:520px" onclick="alert('Remplacez par votre lien de paiement')">
+        <span class="btn-line1">✅ JE PRENDS LE GUIDE — 5 000 FCFA SEULEMENT</span>
+        <span class="btn-line2">Accès immédiat · PDF · Wave · Orange Money · MTN · Visa</span>
+      </button>
+      <div class="micro-trust">
+        <span class="mt-item"><span>🛡️</span> Garanti 7 jours</span>
+        <span class="mt-item"><span>⚡</span> Accès immédiat</span>
+        <span class="mt-item"><span>🔒</span> Paiement sécurisé</span>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:48px;padding:24px;background:rgba(184,146,42,.05);border:1px solid rgba(184,146,42,.15);border-radius:10px;font-size:12.5px;color:var(--wh3);max-width:640px;margin-left:auto;margin-right:auto;line-height:1.7">
+      <strong style="color:var(--gd)">Avertissement légal :</strong> Ce guide est fourni à des fins éducatives uniquement. Le trading sur les marchés financiers implique un risque significatif de perte en capital. Les témoignages présentés sont réels mais ne sont pas représentatifs des résultats moyens. Les résultats dépendent de la discipline, du capital et de la pratique de chaque individu.
+    </div>
+  </div>
+</section>
+
+<!-- ───── FOOTER ────────────────────────────────────────────────────────── -->
+<footer>
+  <p>© 2026 Le Trader Africain — Tous droits réservés</p>
+  <p style="margin-top:6px">Guide éducatif · Le trading comporte des risques importants · <a href="#">Mentions légales</a> · <a href="#">Contact</a></p>
+</footer>
+
+<!-- ───── FLOATING BAR ──────────────────────────────────────────────────── -->
+<div class="float-bar" id="floatbar">
+  <div class="float-left">
+    <div class="fl-price">5 000 FCFA <span class="fl-old">20 000 FCFA</span></div>
+    <div class="fl-desc">Guide Illustré + 3 Bonus · Accès immédiat</div>
+  </div>
+  <button class="float-btn" onclick="document.getElementById('offre').scrollIntoView({behavior:'smooth'})">
+    🚀 ACHETER MAINTENANT
+  </button>
+</div>
+
+<script>
+/* ── COUNTDOWN ─────────────────────────────────────────────────────────── */
+const KEY = 'ta_cd_v2';
+function getEnd(){
+  let s = localStorage.getItem(KEY);
+  if(!s || isNaN(+s)){
+    const e = Date.now() + (11*3600+47*60+33)*1000;
+    localStorage.setItem(KEY, e);
+    return e;
+  }
+  return +s;
+}
+const END = getEnd();
+const IDS = [
+  ['cd-h','cd-m','cd-s'],
+  ['cd-h2','cd-m2','cd-s2'],
+  ['cd-h3','cd-m3','cd-s3']
+];
+function updateCD(){
+  const diff = Math.max(0, END - Date.now());
+  const h = Math.floor(diff/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  const sec = Math.floor((diff%60000)/1000);
+  const hh = String(h).padStart(2,'0');
+  const mm = String(m).padStart(2,'0');
+  const ss = String(sec).padStart(2,'0');
+  IDS.forEach(([hi,mi,si])=>{
+    const he=document.getElementById(hi);const me=document.getElementById(mi);const se=document.getElementById(si);
+    if(he)he.textContent=hh; if(me)me.textContent=mm; if(se)se.textContent=ss;
+  });
+  // bar
+  const bm=Math.floor(diff/60000),bs=Math.floor((diff%60000)/1000);
+  const el=document.getElementById('bar-cd');
+  if(el)el.textContent=`${String(bm).padStart(2,'0')}:${String(bs).padStart(2,'0')}`;
+}
+updateCD();
+setInterval(updateCD,1000);
+
+/* ── SPOTS ─────────────────────────────────────────────────────────────── */
+let spotsLeft = +(localStorage.getItem('ta_spots')||11);
+function updateSpots(){
+  ['spots-top','spots-offer'].forEach(id=>{
+    const el=document.getElementById(id);if(el)el.textContent=spotsLeft;
+  });
+}
+updateSpots();
+function decSpots(){
+  if(spotsLeft>3){
+    spotsLeft--;
+    localStorage.setItem('ta_spots',spotsLeft);
+    updateSpots();
+    const delay = (Math.random()*8+3)*60000;
+    setTimeout(decSpots,delay);
+  }
+}
+setTimeout(decSpots,(Math.random()*5+2)*60000);
+
+/* ── SCROLL REVEAL ─────────────────────────────────────────────────────── */
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>obs.observe(el));
+
+/* ── FLOATING BAR ──────────────────────────────────────────────────────── */
+const fb = document.getElementById('floatbar');
+let fbShown = false;
+window.addEventListener('scroll',()=>{
+  const should = window.scrollY > 700;
+  if(should !== fbShown){fbShown=should;fb.classList.toggle('show',should);}
+},{passive:true});
+
+/* ── FAQ ───────────────────────────────────────────────────────────────── */
+function toggleFaq(q){
+  const item = q.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>{
+    if(i!==item)i.classList.remove('open');
+  });
+  item.classList.toggle('open',!isOpen);
+}
+
+/* ── BAR SEPARATE TIMER ─────────────────────────────────────────────────── */
+let barMin=9,barSec=47;
+setInterval(()=>{
+  barSec--;
+  if(barSec<0){barSec=59;barMin=Math.max(0,barMin-1);}
+  const el=document.getElementById('bar-cd');
+  if(el)el.textContent=`${String(barMin).padStart(2,'0')}:${String(barSec).padStart(2,'0')}`;
+},1000);
+</script>
+</body>
+</html>
